@@ -9,7 +9,7 @@ Command=nethack
 LocalTabTitleFormat=Nethack
 Name=Nethack
 Parent=FALLBACK/
-TerminalColumns=130
+TerminalColumns=132
 TerminalRows=32
 
 [Scrolling]

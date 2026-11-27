@@ -45,8 +45,11 @@ MENUCOLOR=" blessed " = green
 MENUCOLOR=" holy " = green
 MENUCOLOR=" cursed " = red
 MENUCOLOR=" unholy " = red
-MENUCOLOR=" cursed .* (being worn)" = orange&underline
 MENUCOLOR=" gold piece" = yellow
+MENUCOLOR="cancellation|d bag of holding|tricks" = magenta
+MENUCOLOR="luckstone" = brown
+MENUCOLOR="Cleaver|Demonbane|Dragonbane|Fire Brand|Frost Brand|Excalibur|Giantslayer|Grayswandir|Grimtooth|Magicbane|Mjollnir|Ogresmasher|Orcrist|Snickersnee|Sting|Stormbringer|Sunsword|Trollsbane|Werebane|Vorpal Blade" = cyan
+MENUCOLOR="Bell of Opening|silver bell|Candelabrum of Invocation|candelabrum|Book of the Dead|papyrus spellbook"= blue
 
 # Status hilites
 # Ensure changes will be shown for a few turns after they happen.
@@ -54,13 +57,13 @@ MENUCOLOR=" gold piece" = yellow
 OPTIONS=statushilites:10
 
 # Always show gold as the proper color.
-OPTIONS=hilite_status:gold/always/yellow
+OPTIONS=hilite_status:gold/yellow
 
 # Show when XL changes.
 OPTIONS=hilite_status:experience-level/changed/white/cyan
 
 # Highlight multiple encumbrance statuses.
-OPTIONS=hilite_status:carrying-capacity/burdened/yellow/stressed/orange
+OPTIONS=hilite_status:carrying-capacity/burdened/yellow/stressed/orange/strained/red
 
 # Highlight when hungry or satiated. See the relevant section of the article for 'hunger'.
 OPTIONS=hilite_status:hunger/satiated/yellow/hungry/orange/weak/red/fainting/red
@@ -73,9 +76,13 @@ OPTIONS=hilite_status:condition/blind/yellow/lev/cyan
 
 # Specify multiple cutoffs for all ability scores.
 OPTIONS=hilite_status:characteristics/<5/red/>6/orange/>8/brown/>11/yellow/>13/green/>16/cyan/>18/lightblue
+OPTIONS=hilite_status:experience-level/<5/red/>6/orange/>8/brown/>11/yellow/>14/green/>16/cyan/>20/lightblue
 
-# Specify percentage cutoffs for hitpoints.
-OPTIONS=hilite_status:hitpoints/100%/brightgreen/<100%/green/<60%/yellow/<30%/red
 
-# the above line is equivalent to:
-OPTIONS=hilite_status:alignment/lawful/lightgreen
+# Specify percentage cutoffs for HP and PW.
+OPTIONS=hilite_status:hitpoints/100%/green/<100%/bright-green/<60%/yellow/<30%/red
+OPTIONS=hilite_status:power/100%/blue/<100%/bright-blue/<80%/cyan/<60%/magenta
+OPTIONS=hilite_status:hitpoints-max/always/green/up/bright-green/down/orange
+OPTIONS=hilite_status:power-max/always/blue/up/bright-blue/down/bright-magenta
+
+OPTIONS=hilite_status:alignment/lawful/white/neutral/normal/chaotic/black
